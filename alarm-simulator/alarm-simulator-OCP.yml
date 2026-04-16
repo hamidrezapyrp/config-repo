@@ -1,0 +1,27 @@
+spring:
+  config:
+    activate:
+      on-profile: OCP
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true
+
+swagger:
+  app:
+    basePackage: com.clarity.alarm.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+rms:
+  kafka:
+    topic: internal-to-mdd-alarms

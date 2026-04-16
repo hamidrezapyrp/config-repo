@@ -1,0 +1,13 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://87.247.176.18:8443/realms/Clarity'
+#logging:
+#  level:
+#    web: trace
+#    org.springframework.web.socket: trace
+#    org.springframework.messaging: trace
+#    org.springframework.web: trace
+#    org.springframework.web.socket.sockjs.transport: trace

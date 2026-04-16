@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://notification-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.115:8443/realms/Clarity

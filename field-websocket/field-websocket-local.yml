@@ -1,0 +1,37 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.82:8443/realms/Clarity
+  config:
+    activate:
+      on-profile: dev
+server:
+  compression:
+    enabled: true
+    mime-types: application/json
+
+
+logging:
+  level:
+    root: INFO
+    org:
+      springframework:
+        data: INFO
+      hibernate.SQL: INFO
+
+kafka:
+  url: kafka-ip:29093
+  job-ticket:
+    topic: inbox-dispatcher
+    groupId: fsmx-websocket
+
+keycloak:
+  realm: master
+  auth-server-url: http://keycloak-ip:3000/auth
+  resource: admin-cli
+  bearer-only: true
+  use-resource-role-mappings: true
+  cors: false
+  cors-allowed-methods: POST, GET, OPTIONS

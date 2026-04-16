@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://ticket-manager-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  liquibase:
+    change-log: classpath:/liquibase/db.changelog-master.xml
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    default-schema: public
+    driver-class-name: org.postgresql.Driver
+    enabled: true
+    database-change-log-lock-table: z_changelog_lock
+    database-change-log-table: z_changelog
+    liquibase-schema: public
+  jpa:
+    datasource:
+      url: jdbc:postgresql://ticket-manager-postgres:5432/postgres
+      username: postgres
+      password: f125f90108bf664b6ea4d1bcf4261f99
+    show-sql: false
+
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: false
+        format_sql: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://217.76.59.226:8443/realms/Clarity
+
+
+logging:
+  level:
+    web: trace
+
+
+inbox:
+  path: http://217.76.59.226/tmsx/inbox/card-view/

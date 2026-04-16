@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: clarity-ai-module
+    api-key: '402c5a6c2de662saa434b7e494'
+  main:
+    allow-circular-references: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:/db/schema-ai.sql
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    defer-datasource-initialization: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: ai
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        globally_quoted_identifiers: false
+  datasource:
+    url: jdbc:postgresql://ai-postgres:5432/postgres
+    username: postgres
+    password: admin
+    minPoolSize: 0
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      schema: ai
+      connection-timeout: 30000
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    tags-sorter: alpha
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml

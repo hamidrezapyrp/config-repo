@@ -1,0 +1,41 @@
+spring:
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:postgresql://database-ip:5442/postgres
+    username: postgres
+    password: admin
+
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: general_pe_group_id
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    bootstrap-servers: kafka-ip:29093
+
+  sql:
+    init:
+      continue-on-error: true
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    datasource:
+      url: jdbc:postgresql://database-ip:5442/postgres
+      username: postgres
+      password: admin
+      driver-class-name: org.postgresql.Driver
+
+keycloak:
+  realm: master
+  auth-server-url: http://keycloak-ip:8443/auth
+  resource: admin-cli
+  use-resource-role-mappings: true
+  bearer-only: true

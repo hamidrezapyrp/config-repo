@@ -1,0 +1,23 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://217.76.59.226:8443/realms/Clarity
+
+profile:
+  do:
+    email: true
+do:
+  sms: true
+
+kevehngar:
+  iran: false
+  key: 43654F6F6146745938744A46337448712B726258356C4D68666E6446564C594772743655466B6A596668513D
+
+#mail:
+#  host: smtp.gmail.com
+#  port: 587
+#  username: fakourclarity@gmail.com
+#  password: factsvvqbpgegtxi
+#  mail-from: fakourclarity@gmail.com

@@ -1,0 +1,33 @@
+spring:
+  kafka:
+    bootstrap-servers: 'kafka:9092'
+
+  jpa:
+    properties:
+      hibernate:
+        jdbc.batch_size: 1000
+        order_inserts: true
+        dialect: org.hibernate.dialect.SQLServerDialect
+        generate_statistics: false
+
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+  datasource:
+    password: 1234@ABCD
+    username: prf_user
+    url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;databaseName=performanceDW
+    hikari:
+      maximum-pool-size: 200
+      minimum-idle: 5
+      leak-detection-threshold: 20000
+      connection-timeout: 30000
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://87.247.176.18:8761/eureka/,http://192.168.19.82:8762/eureka/
+  instance:
+    prefer-ip-address: true

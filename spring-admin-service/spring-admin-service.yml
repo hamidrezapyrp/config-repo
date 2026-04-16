@@ -1,0 +1,15 @@
+server:
+  port: 2222
+
+eureka:
+  client:
+    register-with-eureka: false
+
+notification:
+  numbers: 989187271278,989183490716,989905090674
+spring:
+  security:
+    user:
+      name: '{cipher}41f8bdc223638ecc3022d95ba913613ae851d3e1cfe3b016398b3a08e93d01ac'
+      password: '{cipher}b569ae2633cc1422e8e8616d9708eeb7c4f7ecab85e1e87e822565a67a09330d'
+

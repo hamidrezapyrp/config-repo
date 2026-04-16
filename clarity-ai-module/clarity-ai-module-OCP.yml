@@ -1,0 +1,95 @@
+
+spring:
+  application:
+    name: clarity-ai-module
+    api-key: '402c5a6c2de662saa434b7e494'
+  main:
+    allow-circular-references: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:/db/schema-ai.sql
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    defer-datasource-initialization: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: ai
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        globally_quoted_identifiers: false
+  datasource:
+    url: jdbc:postgresql://ai-postgres:5437/langflow
+    username: langflow
+    password: langflow
+    minPoolSize: 0
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      schema: ai
+      connection-timeout: 30000
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso-clarity.apps.ocp.osscluster.fakour.net/realms/Clarity'
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    tags-sorter: alpha
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  config: classpath:logback.xml 
+langflow:
+  login-url: "http://langflow-nodeport:7860/api/v1/login"
+  username: "clarity_admin"
+  password: "Cl@r2025Aus"
+  flow-url: "http://langflow-nodeport:7860/api/v1/flows/"
+  message-url: "http://langflow-nodeport:7860/api/v1/monitor/messages"
+  run-flow-url: "http://langflow-nodeport:7860/api/v1/run/"
+  x-api-key: "sk-Y0MvqoKGeZuFSTv_bNCBQVmFS5wi7gM-gzSGJlUlcMc"
+  title-generator-flow-id: "7c0a648e-895d-419d-8b9c-60577762d102"
+
+app:
+  langflow:
+    flows:
+      "fbe81a03-7e2a-4228-9c6c-476171087a33":
+        "[mem0_smart_update_search-bqcTD]":
+          manual_user_id: "{{USER_ID}}"
+        "[Prompt Template-dXgSd]":
+          user_id: "{{USER_ID}}"
+
+
+      "60c3b7f7-85bb-4050-b708-86b36451f2da":
+        "[mem0_smart_update_search-r2OgG]":
+          manual_user_id: "{{USER_ID}}"
+        "[Prompt Template-VbC0b]":
+          user_id: "{{USER_ID}}"
+
+      "32d081b2-788f-420f-a1ef-ae845100b5cb":
+        "[mem0_smart_update_search-KuFF0]":
+          manual_user_id: "{{USER_ID}}"
+        "[Prompt Template-UuYhB]":
+          user_id: "{{USER_ID}}"  
+
+external:
+  key: "T3JzyeVUanm7J0fvMtZVlFtw7JGcT78V"
+
+
+custom-variable:
+  folder-id : '87046eb0-02c5-494b-855c-6ed42d9e8037'
+  ai-privilege: 'AI_ACCESS'

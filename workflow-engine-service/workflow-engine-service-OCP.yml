@@ -1,0 +1,55 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso-clarity.apps.ocp.osscluster.fakour.net/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+  datasource:
+    url: jdbc:postgresql://workflow-engine-db:5432/db
+    username: db_user
+    password: db_password
+  kafka:
+    producer:
+      bootstrap-servers: my-cluster-kafka-bootstrap:9092
+    consumer:
+      bootstrap-servers: my-cluster-kafka-bootstrap:9092
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+
+  sql:
+    init:
+      continue-on-error: true
+  jpa:
+    show-sql: true
+
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: true
+        format_sql: true
+    datasource:
+      url: jdbc:postgresql://workflow-engine-db:5432/db
+      username: db_user
+      password: db_password
+      driver-class-name: org.postgresql.Driver
+groovy:
+  ip: http://api-clarity.apps.ocp.osscluster.fakour.net
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true
+
+
+sftp:
+  host: 192.168.19.20
+  port: 32222
+  username: admin
+  password: adminpass
+  root:
+    directory: /docs/ProcessFlex/

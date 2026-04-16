@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    postgres:
+      url: 'jdbc:postgresql://217.76.59.226:5479/postgres'
+      driverClassName: org.postgresql.Driver
+      username: keycloak
+      password: 123mnbZAQ!
+    keycloak:
+      url: 'jdbc:postgresql://217.76.59.226:5479/keycloak'
+      driverClassName: org.postgresql.Driver
+      username: keycloak
+      password: 123mnbZAQ!
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://217.76.59.226:8443/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+service:
+  keycloak:
+    address:
+      host: 'http://217.76.59.226:8443/admin/realms/{realm}'
+      token: 'http://217.76.59.226:8443/realms/Clarity/protocol/openid-connect/token'
+      service-url: 'http://217.76.59.226:8443/'
+      username: admin
+      password: 123mnbZAQ!
+      client_secret: k0Gtq5H6P4JAZdjHrngwMU5eCYH82gEZ
+      client_id : Access_Central
+      realm : Clarity

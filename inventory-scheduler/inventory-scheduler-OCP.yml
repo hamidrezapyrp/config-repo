@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    clarity:
+      username: inv_user
+      password: 1234@ABCD
+      db-name: ClarityDW
+      url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;SelectMethod=cursor;databaseName=ClarityDW
+    performance:
+      username: prf_user
+      password: 1234@ABCD
+      db-name: PerformanceDW
+      url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;SelectMethod=cursor;databaseName=PerformanceDW
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso-clarity.apps.ocp.osscluster.fakour.net/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+  neo4j:
+    uri: 'bolt://192.168.19.20:31717'
+    authentication:
+      username: neo4j
+      password: assetmanager
+#  datasource:
+#    url: 'jdbc:postgresql://asset-manager-discovery-db:5432/db'
+#    driverClassName: org.postgresql.Driver
+#    username: db_user
+#    password: db_password
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true

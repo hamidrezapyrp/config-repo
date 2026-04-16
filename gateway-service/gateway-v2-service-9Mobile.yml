@@ -1,0 +1,183 @@
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+          default-filters:
+            - name: CircuitBreaker
+              args:
+                name: defaultCircuitBreaker
+                fallbackUri: forward:/service-unavailable
+      routes:
+        - id : fsmx-route
+          predicates:
+            - Path=/gateway/fsmx-v2-service/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/fsmx-v2-service/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://FSMX-V2-SERVICE
+
+        - id: access-central-route
+          predicates:
+            - Path=/gateway/access-central/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/access-central/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://ACCESS-CENTRAL
+
+        - id: asset-manager-route
+          predicates:
+            - Path=/gateway/asset-manager/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/asset-manager/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://ASSET-MANAGER
+
+        - id: asset-manager-discovery-route
+          predicates:
+            - Path=/gateway/discovery/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/discovery/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://DISCOVERY
+
+        - id: workflow-engine-route
+          predicates:
+            - Path=/gateway/workflow-engine-service/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/workflow-engine-service/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://WORKFLOW-ENGINE-SERVICE
+
+        - id: service-provisioning-route
+          predicates:
+            - Path=/gateway/service-provisioning/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/service-provisioning/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://SERVICE-PROVISIONING
+
+        - id: service-provisioning-websocket-route
+          predicates:
+            - Path=/gateway/service-provisioning-websocket/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/service-provisioning-websocket/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://SERVICE-PROVISIONING-WEBSOCKET
+
+        - id: ticket-manager-route
+          predicates:
+            - Path=/gateway/ticket-manager/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/ticket-manager/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://TICKET-MANAGER
+
+        - id: ticket-manager-websocket-route
+          predicates:
+            - Path=/gateway/ticket-websocket-v2/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/ticket-websocket-v2/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://TICKET-WEBSOCKET-V2
+
+        - id: tmf-apis-route
+          predicates:
+            - Path=/gateway/tmf-api/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/tmf-api/(?<remaining>.*)
+                replacement: /tmf-api/${remaining}
+          uri: lb://C24-API
+
+        - id: performance-app-route
+          predicates:
+            - Path=/gateway/performance-app/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/performance-app/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://PERFORMANCE-APP
+
+        - id: notification-websocket-route
+          predicates:
+            - Path=/gateway/notification-websocket/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/notification-websocket/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://NOTIFICATION-WEBSOCKET
+
+        - id: alarm-websocket-route
+          predicates:
+            - Path=/gateway/alarm-websocket-v2-service/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/alarm-websocket-v2-service/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://ALARM-WEBSOCKET-V2-SERVICE
+
+        - id: alarm-app-route
+          predicates:
+            - Path=/gateway/alarm-app/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/alarm-app/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://ALARM-APP
+
+        - id: alarm-rule-route
+          predicates:
+            - Path=/gateway/alarm-rule-management-system/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/alarm-rule-management-system/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://ALARM-RULE-MANAGEMENT-SYSTEM
+
+        - id: catch-all-route
+          predicates:
+            - Path=/**
+          filters:
+            - name: SetStatus
+              args:
+                status: SERVICE_UNAVAILABLE
+          uri: no://op  # Dummy URI to avoid real routing
+
+eureka:
+  client:
+    fetch-registry: true
+    registry-fetch-interval-seconds: 3
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+logging:
+  level:
+    web: INFO
+    root: INFO
+    org.springframework.web: DEBUG

@@ -1,0 +1,25 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://217.76.59.226:8443/realms/Clarity
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    default-schema: public
+    driver-class-name: org.postgresql.Driver
+    enabled: true
+    liquibase-schema: public
+  datasource:
+    url: jdbc:postgresql://service-order-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    driver-class-name: org.postgresql.Driver
+
+
+
+href:
+  ip: http://217.76.59.226:18080/

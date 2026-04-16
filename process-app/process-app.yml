@@ -1,0 +1,171 @@
+spring:
+  application:
+    system:
+      username: system
+      password: 1234
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  kafka:
+    bootstrap-servers: kafka:9092
+    producer:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      group-id: ticket-manager-general
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:postgresql://workflow-engine-postgres:5432/postgres
+    username: postgres
+    password: admin
+  sql:
+    init:
+      continue-on-error: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: true
+        format_sql: true
+
+python:
+  executable:
+    path: /app/python-libs/bin/graalpy
+  libraries:
+    path: /home/aria/IdeaProjects/Workflow-Engine/src/main/resources/pythonModules
+
+bi:
+  uri: http://bi-srv:6565/Reports/PowerBI/Clarity/ServiceManager/
+
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+
+keycloak:
+  realm: Clarity
+  auth-server-url: http://auth:8080/auth
+  resource: admin-cli
+  use-resource-role-mappings: true
+  bearer-only: true
+  cors: false
+  cors-allowed-methods: POST, PUT, DELETE, GET
+  cors-allowed-headers: X-Requested-With, Content-Type, Authorization, Origin, Accept, Access-Control-Request-Method, Access-Control-Request-Headers
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+
+advanced-attributes:
+  workgroup, test
+
+workflow:
+  general:
+    name:
+      - TicketWF
+      - PEWF
+
+file:
+  upload:
+    valid-types:
+      jpg, jpeg, png, xlsx, xls, doc, docx, pdf, txt
+
+validation:
+  history:
+    max-size: 500
+  inbox:
+    max-size: 100
+
+feign:
+  hystrix:
+    enabled: true
+
+hystrix:
+  metrics:
+    enabled: true
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 120000
+
+server:
+  #  port: ${PORT:0}
+  compression:
+    enabled: true
+    mime-types: application/json
+  tomcat:
+    max-threads: 400
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+swagger:
+  app:
+    basePackage: com.clarity.process.app
+    title: Workflow Engine Api Documentation
+    description: Documentation automatically generated
+
+camunda.bpm:
+  jpa.enabled: true
+  database:
+    schema-update: true
+    type: postgres
+    jdbc-batch-processing: true
+  webapp.header-security:
+    xss-protection-disabled: true
+    content-security-policy-disabled: true
+    content-type-options-disabled: true
+  generic-properties:
+    properties:
+      historyTimeToLive: P1D
+  admin-user:
+    id: demo
+    password: demo
+    firstName: Demo
+  filter:
+    create: All tasks
+  history-level: full
+
+  job-execution:
+    enabled: true
+
+    # 🔹 Thread pool tuning
+    core-pool-size: 10        # baseline worker threads
+    max-pool-size: 50         # upper limit for spikes
+    queue-capacity: 1000      # backlog before rejecting jobs
+    keep-alive-seconds: 30    # threads beyond core are killed after idle time
+
+    # 🔹 Job acquisition tuning
+    max-jobs-per-acquisition: 20   # fetch jobs in small batches (DB friendly)
+    lock-time-in-millis: 300000    # 5 min lock, enough for long tasks
+    wait-time-in-millis: 5000      # poll every 5 sec if no jobs available
+    backoff-time-in-millis: 30000  # sleep if no jobs found to reduce DB load
+    max-wait: 60000                # max wait before next acquisition attempt
+
+  metrics:
+    db-reporter-activate: true
+    enabled: true
+
+listener:
+  amount: 3000

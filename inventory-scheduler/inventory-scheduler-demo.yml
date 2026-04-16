@@ -1,0 +1,28 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://217.76.59.226:8443/realms/Clarity
+
+  neo4j:
+    uri: 'bolt://192.168.19.115:7687'
+    authentication:
+      username: neo4j
+      password: assetmanager
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+
+
+keycloak:
+  auth-server-url: http://keycloak:8080/auth
+  realm: Clarity
+  resource: admin-cli
+  bearer-only: true
+  use-resource-role-mappings: true
+  cors: false
+  cors-allowed-methods: POST, PUT, DELETE, GET
+  cors-allowed-headers: X-Requested-With, Content-Type, Authorization, Origin, Accept, Access-Control-Request-Method, Access-Control-Request-Headers

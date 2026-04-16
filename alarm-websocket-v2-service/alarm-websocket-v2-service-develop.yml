@@ -1,0 +1,15 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+clarity:
+  variables:
+    LISTENING_TIMEOUT_MS: 1800000
+  apm:
+    kafka:
+      url: 192.168.19.126:9092
+      groupId: alarm-socket-v2

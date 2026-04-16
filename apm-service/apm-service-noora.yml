@@ -1,0 +1,17 @@
+spring:
+  kafka:
+    bootstrap-servers: kafka:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://87.247.176.18:8443/realms/Clarity'
+  datasource:
+    url: jdbc:postgresql://alarm-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: alarm
+      maximum-pool-size: 10
+      connection-timeout: 5000

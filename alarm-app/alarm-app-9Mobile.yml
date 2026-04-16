@@ -1,0 +1,88 @@
+clarity:
+  alarm:
+    widget:
+      limitation: 10
+    search:
+      operators:
+        string: LIKE,NOT_EQUAL,EQUAL,IS_NULL,IS_NOT_NULL
+        number: EQUAL,NOT_EQUAL,GREATER_THAN,GREATER_EQUAL_THAN,LESS_THAN,LESS_EQUAL_THAN
+        date: NOT_EQUAL,EQUAL,BETWEEN
+        list: IN,NOT_IN,EQUAL,NOT_EQUAL
+    fields:
+      treeParentField: ALAM_REGION,ALARM_TYPE,CITY,DOMAIN,EQP_INDEX,EQP_LOCN,EQP_TYPE,PARENT_NE,PRIORITY,PROBABLE_CAUSE,STATE,REGION,SEVERITY,STKHDINST,STD_PORTALARM_TYPE
+      rowColumnField: ALAM_REGION,ALARM_TYPE,CITY,DOMAIN,EQP_INDEX,EQP_LOCN,EQP_TYPE,MOID,PARENT_NE,STATE,REGION,SEVERITY,STD_PORTALARM_TYPE,STKHDINST,SUBEQP,ADD_FIELD_2,ADD_FIELD_1
+      adhocField: ALAM_ID,ALARM_TYPE,CITY,CORRELATION_ID,TICKET_ID,DOMAIN,EQP_INDEX,EQP_LOCN,EQP_TYPE,MOID,PARENT_NE,PLANNED_EVENT,PRIORITY,PROBABLE_CAUSE,PROBABLE_ROOT,PROCESSING_TYPE,STATE,REGION,REG_PORT,SERVICE_TYPE,SEVERITY,STD_PORTALARM_TYPE,STKHDINST,SUBEQP,SUPPRESSED,ADD_FIELD_1,ADD_FIELD_2,ADHOC_DESCRIPTION,ALARM_ACTIVE,OCCID,ALAS_ALAM_ID,ALAS_OCCID,RAW_SEVERITY
+      aggregatedAlarmField: EQP_TYPE,EQP_LOCN,EQP_INDEX,SUBEQP,RAW_PORT,ALARM_TYPE,ALAS_REPORTED,STD_PORTALARM_TYPE,REG_PORT,ALAM_ID,STKHDINST,PROCESSING_TYPE,PROBABLE_CAUSE,EVENT_TYPE,OBJECT_CLASS,REGION,PA>
+      aggregatedStateField: OCCID,ONTIME,UACKTIME,UCLRTIME,UACK_NAME,UCLR_NAME,SEVERITY,ADHOC_DESCRIPTION,TRIGGERING_ALARM,PROBABLE_ROOT,CORRELATION_ID,ROOTCAUSE_ID,OBJECT_ID,SERVICE_TYPE,CIRCUIT_DISPLAYNAME>
+      detailsField: EQP_TYPE,USER_CLEAR_TIME,EQP_LOCN,EQP_INDEX,ALARM_TYPE,STKHDINST,SEVERITY,SUBEQP,ALAM_ID,RAW_PORT,STD_PORTALARM_TYPE,PROCESSING_TYPE,REG_PORT,OCCID,PROBABLE_CAUSE,EVENT_TYPE,OBJECT_CLASS,REGION,UACKTIME,UCLRTIME,ADHOC_DESCRIPTION,TRIGGERING_ALARM,PROBABLE_ROOT,CORRELATION_ID,ROOTCAUSE_ID,OBJECT_ID,SERVICE_TYPE,CIRCUIT_DISPLAYNAME,SUPPRESSED,THRESHOLD_RULE,CITY,STATE,TICKET_ID,PARENT_NE,PLANNED_EVENT,ALAS_REPORTED,ONTIME,UACK_NAME,UCLR_NAME,RAW_SEVERITY,affected_services,alarm_serial_number,bbu_name,e_node_b_id,equipment_alarm_serial_number,g_node_b_id,location_info,maintenance_status,mo_name,rawText,rru_name,source_id,subnet,user_label
+      detailsFiltersField: EQP_TYPE,EQP_LOCN,EQP_INDEX,ALARM_TYPE,STKHDINST,SEVERITY,SUBEQP,ALAM_ID,RAW_PORT,STD_PORTALARM_TYPE,PROCESSING_TYPE,REG_PORT,OCCID,PROBABLE_CAUSE,EVENT_TYPE,OBJECT_CLASS,REGION,AD>
+      historyField: OCCID,ADD_FIELD_1,ADD_FIELD_2,ADHOC_DESCRIPTION,ALARM_ID,ALARM_TYPE,CITY,CORRELATION_ID,CUSTOMER,DOMAIN,EQP_INDEX,EQP_LOCN,EQP_TYPE,EVENT_TYPE,TICKET_ID,HITCOUNTS,MOID,NEMS_IPADDR,NE_IDENT>
+      chart: CORRELATION_ID,DOMAIN,EQP_TYPE,MOID,PRIORITY,PROBABLE_CAUSE,PROBABLE_ROOT,PROCESSING_TYPE,REGION,REG_PORT,SEVERITY,STD_PORTALARM_TYPE,STKHDINST,SUPPRESSED,ADD_FIELD_1,ADD_FIELD_2
+      additionalFieldsForExport: alarmOffset,city,domain,hitcount,mansName,neIdentifier,nmsAlarmId,parentNe,probableCause,state,region,segName,serviceType,plannedEventId,ticketId
+      new-adhoc-fields: ALAM_ID,ALARM_TYPE,CITY,CORRELATION_ID,TICKET_ID,DOMAIN,EQP_INDEX,EQP_LOCN,EQP_TYPE,MOID,PARENT_NE,PLANNED_EVENT,PRIORITY,PROBABLE_CAUSE,PROBABLE_ROOT,PROCESSING_TYPE,STATE,REGION,REG_PORT,SERVICE_TYPE,SEVERITY,STD_PORTALARM_TYPE,STKHDINST,SUBEQP,SUPPRESSED,ADD_FIELD_1,ADD_FIELD_2,ADHOC_DESCRIPTION,ALARM_ACTIVE,OCCID,ALAS_ALAM_ID,ALAS_OCCID,RAW_SEVERITY
+
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso:8080/realms/Clarity'
+  datasource:
+    username: user4SV
+    password: kDtwakJXK2cnAMoy
+    url: jdbc:postgresql://alarm-db-17:5432/db
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      schema: alarm
+      connection-timeout: 30000
+  kafka:
+    producer:
+      bootstrap-servers: my-cluster-kafka-bootstrap:9092
+    consumer:
+      bootstrap-servers: my-cluster-kafka-bootstrap:9092
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        connection:
+          pool_size: 10
+        generate_statistics: false
+        default_schema: alarm
+
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include:  health,info,traces
+  zipkin:
+    tracing:
+      endpoint: http://zipkin/api/v2/spans
+      export:
+        enabled: true
+    enabled: true
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true
+sftp:
+  host: 10.161.33.15
+  port: 32222
+  username: sftpuser
+  password: P@ssw0rd
+  root:
+    directory: /docs/AlarmMaster/

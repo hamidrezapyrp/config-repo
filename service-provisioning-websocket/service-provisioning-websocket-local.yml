@@ -1,0 +1,10 @@
+server:
+  port: 6567
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.82:29093
+    consumer:
+      group-id: provisioning-websocket
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer

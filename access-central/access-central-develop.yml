@@ -1,0 +1,32 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  datasource:
+    postgres:
+      url: 'jdbc:postgresql://192.168.19.82:5479/postgres'
+      driverClassName: org.postgresql.Driver
+      username: keycloak
+      password: 123mnbZAQ!
+    keycloak:
+      url: 'jdbc:postgresql://192.168.19.82:5479/keycloak'
+      driverClassName: org.postgresql.Driver
+      username: keycloak
+      password: 123mnbZAQ!
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+service:
+  keycloak:
+    address:
+      host: 'http://192.168.19.82:8443/admin/realms/{realm}'
+      token: 'http://192.168.19.82:8443/realms/Clarity/protocol/openid-connect/token'
+      username: admin
+      password: 123mnbZAQ!
+      service-url: 'http://192.168.19.82:8443/'
+      client_secret: qHjzUMezhgl686SwUlP6SCEYlF4O7Lh8
+      client_id : Access_Central
+      realm : Clarity

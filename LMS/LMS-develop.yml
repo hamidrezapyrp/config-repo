@@ -1,0 +1,25 @@
+spring:
+  mqtt:
+    server-uri: ws://lms-tailscale-bridge:18830
+    username: admin
+    password: admin
+    topics:
+      inverter-data: inverter/#
+      charger-data: charger/#
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  elasticsearch:
+    hostname: 192.168.19.105
+    port: 9200
+    api-key: VTJZUUdwb0JqRkpnVENHa284S086aUQ5OHoxSm9SeUNaeEljNENnSHhhdw==
+  datasource:
+    url: jdbc:postgresql://lms-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+
+charger-index: "dev-logstash-charger-record-*"

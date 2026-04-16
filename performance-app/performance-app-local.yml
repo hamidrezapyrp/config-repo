@@ -1,0 +1,120 @@
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://192.168.19.82:8761/eureka/,http://192.168.19.82:8762/eureka/
+    enabled: false
+#  instance:
+#    lease-renewal-interval-in-seconds: 4
+#    lease-expiration-duration-in-seconds: 10
+#    ip-address: 192.168.0.189
+#    prefer-ip-address: true
+#    hostname: 192.168.0.189
+
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.82:8443/realms/Clarity
+  main:
+    allow-circular-references: 'true'
+    allow-bean-definition-overriding: 'true'
+  kafka:
+    listener:
+      concurrency: 1
+    bootstrap-servers: 192.168.19.126:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: performance-general
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+    properties:
+      spring:
+        deserializer:
+          key:
+            delegate:
+              class: org.apache.kafka.common.serialization.StringDeserializer
+          value:
+            delegate:
+              class: org.springframework.kafka.support.serializer.JsonDeserializer
+        json:
+          trusted:
+            packages: "com.clarity.performance.base.dto,java.util,java.lang"
+          type:
+            mapping: "com.clarity.inventory.common.dto.kafka.ReferenceDataEventResponseDTO:com.clarity.performance.base.dto.ReferenceDataEventResponseDTO"
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        generate_statistics: 'false'
+        legacy_limit_handler: 'true'
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  datasource:
+    password: 1234@ABCD
+    username: prf_user
+    url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;databaseName=performanceDW
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: true
+    cache-duration: 0
+  web:
+    locale: en_US
+    locale-resolver: fixed
+  cloud:
+    openfeign:
+      client:
+        config:
+          ACCESS-CENTRAL:
+            url: http://192.168.19.82:5556
+          ASSET-MANAGER:
+            url: http://192.168.19.82:8086
+          ALARM-APP:
+            url: http://192.168.19.82:6575
+
+#logging:
+#  level:
+#    org.hibernate: debug
+
+variables:
+  pageSize: 5
+  moduleName: 'Performance_Navigator'
+  notificationScheduledPeriod: 5000
+  logSender: false
+
+
+keycloak:
+  realm: Clarity
+  auth-server-url: http://keycloak-auth-1:8080/auth
+  resource: admin-cli
+  use-resource-role-mappings: true
+  bearer-only: true
+  cors: false
+  cors-allowed-methods: POST, PUT, DELETE, GET
+  cors-allowed-headers: X-Requested-With, Content-Type, Authorization, Origin, Accept, Access-Control-Request-Method, Access-Control-Request-Headers
+
+
+feign:
+  client:
+    config:
+      default:
+        readTimeout: '0'
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+
+springdoc:
+  default-produces-media-type: application/json

@@ -1,0 +1,18 @@
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include:  health,info,traces
+  zipkin:
+    tracing:
+      endpoint: http://192.168.19.82:9411/api/v2/spans
+      export:
+        enabled: true
+    enabled: true
+
+springdoc:
+  default-produces-media-type: application/json

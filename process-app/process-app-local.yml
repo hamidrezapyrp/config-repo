@@ -1,0 +1,177 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+  datasource:
+    url: jdbc:postgresql://192.168.19.82:5440/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: true
+        format_sql: true
+    show-sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+    producer:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      group-id: ticket-manager-general
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  main:
+    allow-circular-references: true
+
+python:
+  executable:
+    path: /app/python-libs/bin/graalpy
+  libraries:
+    path: /home/aria/IdeaProjects/Workflow-Engine/src/main/resources/pythonModules
+bi:
+  uri: http://bi-srv:6565/Reports/PowerBI/Clarity/ServiceManager/
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://192.168.19.82:8761/eureka/,http://192.168.19.82:8762/eureka/
+    enabled: false
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+    #    ip-address: 192.168.19.82
+    prefer-ip-address: true
+#    hostname: 192.168.19.82:6262
+advanced-attributes:
+  workgroup, test
+workflow:
+  general:
+    name:
+      - TicketWF
+      - PEWF
+file:
+  upload:
+    valid-types:
+      jpg, jpeg, png, xlsx, xls, doc, docx, pdf, txt
+validation:
+  history:
+    max-size: 500
+  inbox:
+    max-size: 100
+feign:
+  hystrix:
+    enabled: true
+hystrix:
+  metrics:
+    enabled: true
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 120000
+
+server:
+  #  port: ${PORT:0}
+  compression:
+    enabled: true
+    mime-types: application/json
+  tomcat:
+    max-threads: 400
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics, prometheus
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+swagger:
+  app:
+    basePackage: com.clarity.process.app
+    title: Workflow Engine Api Documentation
+    description: Documentation automatically generated
+
+camunda.bpm:
+  jpa.enabled: true
+  database:
+    schema-update: true
+    type: postgres
+    jdbc-batch-processing: true
+  webapp.header-security:
+    xss-protection-disabled: true
+    content-security-policy-disabled: true
+    content-type-options-disabled: true
+  generic-properties:
+    properties:
+      historyTimeToLive: P1D
+  admin-user:
+    id: demo
+    password: demo
+    firstName: Demo
+  filter:
+    create: All tasks
+  history-level: full
+
+  job-execution:
+    enabled: true
+
+    # 🔹 Thread pool tuning
+    core-pool-size: 10        # baseline worker threads
+    max-pool-size: 50         # upper limit for spikes
+    queue-capacity: 1000      # backlog before rejecting jobs
+    keep-alive-seconds: 30    # threads beyond core are killed after idle time
+
+    # 🔹 Job acquisition tuning
+    max-jobs-per-acquisition: 20   # fetch jobs in small batches (DB friendly)
+    lock-time-in-millis: 300000    # 5 min lock, enough for long tasks
+    wait-time-in-millis: 5000      # poll every 5 sec if no jobs available
+    backoff-time-in-millis: 30000  # sleep if no jobs found to reduce DB load
+    max-wait: 60000                # max wait before next acquisition attempt
+
+  metrics:
+    db-reporter-activate: true
+    enabled: true
+listener:
+  amount: 3000
+
+
+groovy:
+  ip: http://192.168.19.82
+  token: '{cipher}79c563b2f4dca7e4b7d2a44ed97644003bfca5440193b701e4e2a0e76969e95565d62c7c18e5bc7f9bdb6e1aba9a5732c37f1e6572764a17969dc502077311d655d58749aa8b2fd10c7fbc2e59ce32942e8f55b87f4cd20681c343b2f66d808a7e172352ad00bd41d24d802030ba14cd4d0b08cf248d3a9e28f99858d1d1a6669c103f25e5a558697327cbf6e2f51a00e4a4fab098fbfd06d698ac9be4bf008b6a9d87d149acf45a59dbfca89fa9bd9078f479fcf71510013589c8a25b1a2841446c27b891f333b6dd40a7cc489a2e1237a8dce18a98b6274d2030edaa34a80fe44ee70cb5d1a191c8b753e39f4497ed7abca35211da9d88d68cccadc8698544c3713a400d338318392967faa9e90d42b63dc89f798e44f09c0c4e190efd5e19b1b70af69c36bc32e850f5c316ae567d530cfe05394fff992c1a41ec95176b31cce82b230b26ba6b694210dbf230c633f278a17daf3abc0f93cc9da4fe0cfcd9360ed926e24bafd3999453c4a73e8f4a3fd38148eee41aa628f2a4cb4ad1de0b5009546af57bb4d124eb7a4407adc4c276b683258c05508edff099d2ea194301d0ad3d744a82eabac0338ecf1e13a03e7c027c015ae9822d4b498a6cf139702327d4a6c6c353458d68f629453babc55312e44216c9c9dfd297c4c2cd5239e9b071f95b1a893236422f323419ca7868d94b8db83a37f073b6ec46cf9fe0f941956d9033804652991bb9dd38480d48b44c6287d2e255b21da1d77f10ac8cfbaf2cdc9b6f0bf4b8c26a25e3948fe3a4f6b7770a3317dcb09ba2a73aab037fa838a76697202aec9103b5d7f72e95d4f483a1d2dabbe5351a559a3ad66c2dcb49d4653103368c3e6da57d63c9d01c30e08f5bf5cde1be62be4fb0bc7f197ef1fcf6680a083c18438c23082bd911d21192ab9d52c67e1990049e47e6352740663d516156731926523fb81d0dcc56a588e6942d506c7ee85aa2a99c6d8f311054786e156466d158c9fd65ff1932a9aff8b25bcde19fc969d9a77815f8585284e61c0450729c94c4894afd7d520ddef74a83b2d473fa8995d5b4ae596c26294be2b366fccdd7846d0a5589508d115f7f668d7f49aeb15024cf02fc9eaa33bab9f509110203107f4383b1fe4b330de4ca5d323182ec8b3134c461a2af47309e5db918642a4a9a7394681dc1ad9fb92e67bb570f66af5b9bfcc7fd7ac96b7aca581bcab0bdda7babf3170a88292ddf1cfa00977210d6c112c10a02ea6aa4e29b37bbd41e16e6a815b0a795ddd2fb7223bf7f3eb5aa7da5ca53132b91e4d049c17bd77411eee3956134d2ea4380213f87972d5317b7c863f9dbb0d85ec6e2b70c8788763b3ca35ab67402f4f465e30e9a71d389133d70ab55a8ca1e4b00abda5eacd42c7b439e46968b263fc7a720c2e9ab291b3c387ddde4bf24fd64ae584557a0090afa7cda57721c724046da6905b7df23b21dd6244cd15c8424b32a3eaae42ca6cea2a93a3c0943a00630d47e17c831573527ce5c3adff1f04c38bb7d05e876f5c05841b819aa70cc280ac0f5814608247d431b63fb667d81c2a6feafd1702fbc8d196a172279cd4814b19526ee02b732b5587e983a4efd3ab2af7489daf9978ba992ef6f9545a3a3fa29e2267d534e3e5be95a5400d9afadcc5d8fa76168c7cefdf70880360848c79256ce5a771229883dde1ece5f10a9f0fcdc75c733d432a4ff64569b9c68af8bc10cc09807d103086a0749dfc3c48d411e52309df32bc8aac4aeae870453745edfa63495c11ae6623d11f3f36a287fe8145f60d70f33021b11b94ce90881d0301e7a4deddd3c71249173a14ecd8813af1abe4426a580ce157df8ce808e22c80c72a9349553ae0afcd6404ed052cf3877754063627ed193e4b6e0b1bc59cdf10e3aa3fa8ba4341243ea33a19d258b879eb882ab3f1a38ac4682902d6b0f2d69eba5964dbf7711f7daeb88484a9ad959cfb536cacfd0ea914fdf3167052370e0a64c639c46985149996840f3b4a48eeffae422a60ffa6902719eef8171e958fa5cac9477b5b1aca3af53099e42328ddd71a1345e352f423dcd7c0b1040dff47d46e96024d9e607336d1d4fee228b7ab8aa4d9a5ca457d02f33681de39eafd52f87cbfb561de3e09a0e56c1346f0b16686c096f32496934601025518201f64ca64e614b00aa383dd14511468c902589f82c5af8b6e15e8f1bff6c5fd89ed1787e8dbc2ebad4581b73775f53d2d43f41c4cebcb9ea5b7da7f0b448f18c13d16775c3b5bdfdc5ebc30971ea38646073092156f68105d59ce2930347abcc6fb29769118472b155e24b2c5240c2589d3927a0811af5ed28a16c2ed5668491366b40cf166faaec17fbb1ab9bb88d0ddc04f7288f59f8214eedd095a2525804b308bf548c4f12108de8bfda13e1b4e7efa2ae9f933804b53783e6842e45832e0fc4b51536e600a1eab50394e06935ad6dabbe416020094610f9170d22924a032c79da8150c1a7c4eda8d0d32c9704024d31cd4d2edb0be81246317a4359c8cb2fde3999faf245b562cd9fa8ef68931bebd13db62f6fdfe4df9a9a7858239691887481945218a2a80a8f9dae9ec6f0511e4ba207d51d600b67f3dc29b472ad022bb4d588c4fb9f23b9815a4f553eba04d176238cfbbbde5ef75d95439d209723c47c0690a49dffccf52e623513deb8da7c1e985a802e6d2377e89469b9f9fd73099d195767d2bec35f10e69b825035aa9560cfbdd97a9fc38c2242882349b409d62227a10701b846c4405596821e4b61b3049fb26855ad45b4553d4793a5200f6180485b82754b54adb66429cd9479ee4a94c18ed30dd93eb54580d061e7defe3373784c9168473c1298b2c3e9854c3b89a580a59dcf1a5141ef462b76816ccb6b3f7bd3ecaa170c88a7966aa0561668b9be95b5bff702119233bf5b2868587faf3566b3690f581ceaee93e678c6ff2b4061cd8912f4810f2738284db3197f3617601e02a91af18366905a02d70b974b49876b12b35183726fdcc19a9f7c5757cdd4742b9485c31c37e71f9b6fd419abe0f23e9f1e5c5c78920a043e70a4079f100762c241f84dda411d311247bf05bb2509b3ccd62e521a4846f4761fc45021e0fc96a56bbd2e4e7b4a586f2c3950bebb6c8918ddd5fc214fbdecf26eaf6e2c558628f0d3186e4361989335c0d4c1b21c4d6420439f7e1c0dab0c77565e94c46ea156e52efa1733754ebac74952e52c2a91a3192ee124942b7f51abd22106f3a139ce11bcc97641d1cae56e4f7f2451b4e15d5c681f8dd5764f533c4af3c2c2f9481ad0b45c6e71d66600ff0dab6e970223709daac6797adec89e22b56b1cf48b8874702595e441adffa66e236de9ff455bb3f4f009856f4798044eb1a9fe25c7a95a10dcc097df0636f36da9bc57c2460b24b606a31d61f0dde498e5c13cfae2c671c57b32a58491bcdc1a1da3714f01bfaccef5d5ae9874246f66f3c5b84dc58e86be4796891166bfeed624039b595c04513f60617fcc535811a97c0618956e5688acc8edf552696a3d4ac4144d7b2ab4f8eb919e7f9b456dc2f1541bfcb53033e1eeea1662bbcd76f0eb5ea8fe9d6c11e062e8cc95835b82c56e1a3cbd9089a237c3f575fa3517f31a09b002934d063ae4f55d1273642a983250602a66bb4cd58b4a6b67128c4a9d71d8378815b656265422f50aec77cdf3161d0738dcb81d58f936d9caba45762a5ce0b2a6ce940d6243616d696163b79fa99b97e0016b69f4fbd7ab57e50eab51d4e0a66bd9def4e7d6eb5b8cfdaab1fa95979aa9fbc10a22432580b7b0f910544e88061bd5a7e9cf3df335d24c5fabe4bf444bb5b9c8cd20d447939c87d3057ae6be3b866335f9a6ff3b32cfdce7fc8209a8e3af209308d84e8b1ab1c1c819618ae8dc7d780ff62c3168c9f7c103969d9bebc92ba167b39e1b6ea1d66a0770750bf53e4ff9165a96091ad886e0c1cf5c01e41f797ef4955b1039dafc5aa7f60caaff21fac0b72504376c6fc536b56c6afde5a448402a9126781e9d1ae7e6f8400e80ea6a46d343756709f3d89586d28193e23847a959d42338a7272aa60dbe5439ce8ecc3ac003bf669b79adaa2cd35cefdb28447b2855817f5c7c8557912c4a6beefcad68a27348e787b6a38bc1aac773c2160167c4f70cb71d688122a55602e993c361cc7c4762b14557890694f4e42293f55fc523058ec6efb7dcbc8686b5aeb3bbe86914f63231c0673516a2317ab4cf1ef3587e0513f2f664315773adaaf5acc3371a4ae3e22485e101d98cba07518832d775fa0928bd41dbd7c9d2c12e9f7d8c8e26c7c9a077867402f41093269de5c6458b553425ed7e8be9afa6a4043c3f5668c8bc650a1f9cb933717e7bf17cdc7df73ba4e641ea896d64a1ece6b94f1449c83efc9eaacf16b4ddd66ac2c62e72bfdb3660e734247978cd8c2991564141b0ae8ce8d77f966bc55cc66b5673698ac94e67a9cd170aef85763d8145a196be64175d71c3e12d9ff89c89bfa7308bf8abbd3bc18916715f7bc5c5437bc61b1d6f9553bb4cbf32864afdacd6cffbfad360414e3b72d7c4dfc23aa4b963aeb8f77e1d88586f6bc6aa156037f087a6859bbc2288c0c83cf0ab704f542ec1f55cbcbecc1fe56e41b3adfc99cb159de5127c23f29d847f3ce41c86962feb59c06961755693fc5f12eb0fe646899fa0157ddd88d1029248ef407f42dce72b480eb973a3e2726d7998d4f0b3d23187c494dbb0a5729ba7404d1bf50301d20a125191f427bc270a0b3d7a3190f8a106cff758089b64117575a72e88e9d77375a462805ab9b5f54c0eae4eb8bd10acbde46dfb9268ea9527e241cc877109022c81c481aac2b166ad0ff633f8efdfe13f9c8db661d63ac6398bc5abc1faff9bf1dc41261b1e60e8f016da894c39812236d167e540cf7f36ac4aa8a0ffa382db389a7765dd0c6306649f0775598a8e13b630854b0e269fced2247a948a9a52b2e0b63ddb9966d88ffe1d3faa3de2470f34332899e3f6d2833091d2c5598862cd268dbd73e86f31b24616271dd4ac756cf1150c3fff9863ab1b7a247bdaf213a61892c8f51060cfcf57e0350b17fe38316e2067863f5ab7dd49e2800867f3fe1c640be336bd9bccd24049dd0002c4196c549bb6e491ad1eecba82e1355699eeea3a4ce736207399c87861241930d0e46fb18c1e13a736e6151b01b45124fcc62a6a4adada11c701cb7034993b035b71674de14e61467629915020471ed5368dab13d00b58e9060b1af4504e3dc71d958274eb60669e5d7ee9aa0ff95205a7f1852ced17dbf935f6b68332e8d55485f47a6820fdbd67ec6e3626fa753bf9d8d7eb52b78972eb13293395c2bb9ce7d0c51fd8bf28fd0429dfa0c7a37d5b58fad457d70f66802d0b223eb250f4916f11f67434f7d23306e3ee01d9f38ae58d476aa3a42afd0267e12f18e55ffdf5fcda81722be5957924c5ba3cd01ec56ca9e34f7c01ccd9c2fdb96bc84584e92f3535711fc314d086f9b99d8d1605d28f45f9a2f8b02a85ed0344fe2a3b84332046d10d2b69c7747c483046a9409710bfde0059457dbefb0a502544619d2aec66addfe5e23acadd7bf084b2688df00fee7388091e6b536d9009d659937fee2caab888dbdc9dcc1a78f41188245c9a1d4d48a76d81ebd54565062375f2e6740f221a855a08307c3203cc2639fc4724117b0eb2b64c69fe7d17ef508961fb7368613ad5d7eaedc0a35ab532e50caf088eef48125788d52d43cd5ba9bd7d3a76c9cddb91aff30be029ad3772e915df66dca2059afab542071300e5c8ebfda89c1a3296db3013a33d40acd6a6ec53daf5d309119ab4c4e73c3c52f3d801e38c70743f9678def05893a83cadca1f0977b043e15cae1948837a7dc9b944d1e1de38f98c86c4b4419557bb4c7e8330749f8ed13fcba9ab1051947e776cf5cd43adb2810a5ad199979bd24a8d55a679b9e275ba6923b1c0e327c57b989f060c2ef63d80e6ae4a9c73b4f90f4a1b905f5a54c47bbd147145aa39dfd822bd12a40c5bcbba507232e88f258d9d02898433496fb6ee5451f31a7dbc17ddb32d84dea3f9f5237ea0a4de3eb48c689380eafcaf0dc23256dfd87fb27d82238eeb0de336244a9a80699e2e5a490e7ee2f66fc64b7a9fccf60fd48c002e8ff4693c1a0ede52144223700a2177f4f390d37e7d1b082c18d58ca2d43955ce3ee93a4ce855c4908d40671b957cda4a00b9b0d70c5fa8899140a55a86e79e2a66a470c3717e68df8fab2b93cd3400c165a52888cc9992ec2dc6c24744636e7fea72815d98459c9123c20622a03757befaa68f2f109570925c4d2b199ef78eccb042d9545ae81c192a611596d401ea31e65089134b1e7ee39ae3f2581d993cb374ba034ad19eb2d22c2974231159bf6a1f8d43e08b65e8039710e5825cf44551758fb7ec024dc171ab9828deb67b3ca6e00fa6f32add66977df43ad54f2bfccdd00f0989addd0047234e28c873c01ba1b50d98d9d09b906245a33ddeed9a3595eeda3900f0b8dd24329ae827eda447754e250e7912a5ef49a5ed3ddc9737c49fbd1a96f5e8d0da23'
+
+spring.cloud:
+  openfeign:
+    client:
+      config:
+        TICKET-MANAGER:
+          url: http://192.168.19.82/gateway/ticket-manager
+        SERVICE-PROVISIONING:
+          url: http://192.168.19.82/gateway/service-provisioning
+        FSMX-V2-SERVICE:
+          url: http://192.168.19.82/gateway/fsmx-v2-service
+        ACCESS-CENTRAL:
+          url: http://192.168.19.82/gateway/access-central
+        ASSET-MANAGER:
+          url: http://192.168.19.82/gateway/asset-manager
+        ALARM-APP:
+          url: http://192.168.19.82/gateway/alarm-app
+

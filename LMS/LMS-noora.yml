@@ -1,0 +1,18 @@
+spring:
+  elasticsearch:
+    hostname: 192.168.19.105
+    port: 9200
+    username: elastic
+    password: elastic_password
+
+  datasource:
+    url: jdbc:postgresql://lms-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://87.247.176.18:8443/realms/Clarity'
+
+charger-index: "dev-logstash-charger-record-*"

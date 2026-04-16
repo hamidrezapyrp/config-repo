@@ -1,0 +1,17 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+  datasource:
+    url: 'jdbc:postgresql://alarm-postgres:5432/postgres'
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    hikari:
+      schema: rule_engine
+    dbcp2:
+      default-schema: rule_engine

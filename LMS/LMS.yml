@@ -1,0 +1,121 @@
+threshold.inventory.temperature: 100
+spring:
+  kafka:
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonSerializer
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: com.clarity.lms
+      group-id: EV
+    bootstrap-servers: kafka:9092
+  
+  cache:
+    jcache:
+      config: ehcache.xml
+
+  main:
+    allow-circular-references: true
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:postgresql://lms-db:5432/postgres
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 1000
+      max-lifetime: 30000
+      minimum-idle: 10
+      maximum-pool-size: 200
+      idle-timeout: 300
+  data:
+    redis:
+      host: lms-redis
+      port: 6379
+      username: default
+      password: 2e1c1ad21f162e86c3f371eb7855db62
+      timeout: 60000
+      database: 0
+  sql:
+    init:
+      continue-on-error: true
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+    security:
+    user:
+      name: admin
+      password: admin
+  liquibase:
+    enabled: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.82:8443/realms/Clarity
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+file:
+  download:
+    block-size: 1024
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  "*"
+  endpoint:
+    health:
+      show-details: always
+micrometer:
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+        step: PT1M
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+  level:
+    root: INFO
+    org:
+      springframework: WARN
+      hibernate: ERROR
+
+scheduler:
+  asset-manager:
+    enabled: true
+    fixed-rate-seconds: 10
+    initial-delay-seconds: 5
+  lms-heart-beat:
+    enabled: true
+    fixed-rate-seconds: 130
+    initial-delay-seconds: 10
+    connection-lost-threshold-seconds: 60
+  site-to-kafka:
+    enabled: true
+    fixed-rate-seconds: 10
+    initial-delay-seconds: 5
+  area-updating:
+    enabled: false
+    fixed-rate-seconds: 30
+    initial-delay-seconds: 0
+  system-gc:
+    enabled: true
+    fixed-rate-seconds: 5
+    initial-delay-seconds: 10

@@ -1,0 +1,19 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso-clarity.apps.ocp.osscluster.fakour.net/realms/Clarity'
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+  datasource:
+    url: jdbc:postgresql://notification-db:5432/db
+    username: db_user
+    password: db_password
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true

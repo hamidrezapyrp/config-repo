@@ -1,0 +1,39 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.115:8443/realms/Clarity
+  datasource:
+    hikari:
+      schema: alarm
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        default_schema: alarm
+  liquibase:
+    user: postgres
+    password: admin
+    url: jdbc:postgresql://192.168.19.115:5450/postgres
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: alarm
+    driver-class-name: org.postgresql.Driver
+    enabled: true
+    database-change-log-lock-table: tbl_changelog_lock
+    database-change-log-table: tbl_changelog
+  kafka:
+    consumer:
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "java.util,java.lang,com.clarity.alarmx"
+            type:
+              mapping: "com.clarity.alarmx.ruleengine.dto.RuleDTO:com.clarity.alarmx.app.action.dto.RuleDTO,com.clarity.alarmx.ruleengine.dto.ticket.CreateTicketDto:com.clarity.alarmx.app.dto.ticket.CreateTicketDto,com.clarity.alarmx.ruleengine.dto.ticket.AlarmLinkRequestDto:com.clarity.alarmx.app.dto.ticket.AlarmLinkRequestDto,com.clarity.alarmx.ruleengine.dto.ticket.ReferenceTransferDataDto:com.clarity.alarmx.app.dto.ticket.ReferenceTransferDataDto"
+db:
+  real-time:
+    minPoolSize: 50
+    maxPoolSize: 500

@@ -1,0 +1,113 @@
+spring:
+  config:
+    activate:
+      on-profile: mobile
+  kafka:
+    bootstrap-servers: kafka-ip:29093
+swagger:
+  app:
+    basePackage: com.example.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+
+rms:
+  kafka:
+    topic: Topic25036
+
+
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: fixed
+  kafka:
+    bootstrap-servers: kafka-ip:29093
+swagger:
+  app:
+    basePackage: com.example.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+
+rms:
+  kafka:
+    topic: Topic25037
+
+---
+spring:
+  config:
+    activate:
+      on-profile: sd-wan
+  kafka:
+    bootstrap-servers:  kafka-ip:29093
+swagger:
+  app:
+    basePackage: com.example.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+
+rms:
+  kafka:
+    topic: Topic25038
+
+
+---
+spring:
+  config:
+    activate:
+      on-profile: idc
+  kafka:
+    bootstrap-servers:  kafka-ip:29093
+swagger:
+  app:
+    basePackage: com.example.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+
+rms:
+  kafka:
+    topic: Topic25036
+
+
+---
+spring:
+  config:
+    activate:
+      on-profile: it
+  kafka:
+    bootstrap-servers: kafka-ip:29093
+swagger:
+  app:
+    basePackage: com.example.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+
+rms:
+  kafka:
+    topic: Topic25037

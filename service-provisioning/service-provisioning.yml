@@ -1,0 +1,127 @@
+feign:
+  hystrix:
+    enabled: true
+clarity:
+  topics:
+    mention: mention-notification
+
+hystrix:
+  metrics:
+    enabled: true
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 120000
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+
+feign.client.config.default.connectTimeout: 64000
+feign.client.config.default.readTimeout: 64000
+
+listener:
+  amount: 3000
+
+file:
+  download:
+    block-size: 102400000
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 2MB
+      max-request-size: 2MB
+  kafka:
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonSerializer
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: com.clarity.serviceprovisioning
+      group-id: service-provisioning
+    bootstrap-servers: kafka:9092
+  liquibase:
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    driver-class-name: ${spring.datasource.driver-class-name}
+#    database-change-log-lock-table: z_changelog_lock
+#    database-change-log-table: z_changelog
+  datasource:
+    url: jdbc:postgresql://service-provisioning-db:5432/postgres
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        session:
+          events:
+            log:
+              LOG_QUERIES_SLOWER_THAN_MS: 60000
+server:
+  tomcat:
+    max-swallow-size: 24117248
+    max-http-form-post-size: 24117248
+
+keycloak:
+  realm: Clarity
+  auth-server-url: http://keycloak:8080/auth
+  resource: admin-cli
+  use-resource-role-mappings: true
+  bearer-only: true
+  cors: false
+  cors-allowed-methods: POST, PUT, DELETE, GET
+  cors-allowed-headers: X-Requested-With, Content-Type, Authorization, Origin, Accept, Access-Control-Request-Method, Access-Control-Request-Headers
+jwt:
+  auth:
+    converter:
+      resource-id: Order_Xpert
+      principal-attribute: principal_username
+
+management:
+  zipkin:
+    tracing:
+      export:
+        enabled: false
+    enabled: false
+  tracing:
+    enabled: false
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+  level:
+    com.clarity.serviceprovisioning.services.*:  debug
+
+springdoc:
+  default-produces-media-type: application/json
+
+tmf:
+  variables:
+    provide:
+      category: Provide

@@ -1,0 +1,81 @@
+
+spring:
+  cloud:
+    gateway:
+      httpclient:
+        websocket:
+          max-frame-payload-length: 16384
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+          default-filters:
+            - name: CircuitBreaker
+              args:
+                name: defaultCircuitBreaker
+                fallbackUri: forward:/service-unavailable
+      routes:
+        - id: dynamic-route
+          predicates:
+            - Path=/gateway/{serviceName}/**
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /gateway/(?<serviceName>.*)/(?<remaining>.*)
+                replacement: /${remaining}
+          uri: lb://SERVICE_NAME  # Placeholder for dynamic service resolution
+        - id: catch-all-route
+          predicates:
+            - Path=/**
+          filters:
+            - name: SetStatus
+              args:
+                status: SERVICE_UNAVAILABLE
+          uri: no://op  # Dummy URI to avoid forwarding
+server:
+  error:
+    whitelabel:
+      enabled: false
+  redis:
+    host: redis-service
+    port: 6379
+    lettuce:
+      pool:
+        max-active: 50
+        max-idle: 10
+        min-idle: 5
+        time-between-eviction-runs: -1
+ribbon:
+  ConnectTimeout: 0  # No connection timeout
+  ReadTimeout: 0      # No read timeout
+hystrix:
+  command:
+    default:
+      execution:
+        timeout:
+          enabled: false
+reactor:
+  netty:
+    http:
+      response-timeout: -1  # Disable Netty timeouts
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+  level:
+    root: INFO
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+eureka:
+  client:
+    registry-fetch-interval-seconds: 2
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 4

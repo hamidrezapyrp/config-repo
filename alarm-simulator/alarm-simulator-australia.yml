@@ -1,0 +1,16 @@
+spring:
+  kafka:
+    bootstrap-servers: 154.26.155.252:29093
+swagger:
+  app:
+    basePackage: com.clarity.alarm.simulator
+    title: Simulator Api Documentation
+    description: Documentation automatically generator
+
+variables:
+  file:
+    path: /app/data/U2K2.txt
+
+rms:
+  kafka:
+    topic: internal-to-mdd-alarms

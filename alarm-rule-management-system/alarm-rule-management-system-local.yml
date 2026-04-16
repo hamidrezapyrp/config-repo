@@ -1,0 +1,62 @@
+clarity:
+  kafka:
+    topics:
+      changed-alarm: to-websocket.changed-alarm
+      alarm-ticket: ticket-manager-general
+      new-alarm: from-apm.new-alarm
+      ticket-to-rule-engine: ticket-to-rule-engine
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+  liquibase:
+    change-log: classpath:/liquibase/db.changelog-master.xml
+    enabled: true
+    default-schema: rule_engine
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    driver-class-name: ${spring.datasource.driver-class-name}
+  cache:
+    type: caffeine
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  datasource:
+    url: jdbc:postgresql://192.168.19.82:5431/postgres
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    hikari:
+      schema: rule_engine
+    dbcp2:
+      default-schema: rule_engine
+
+  application:
+    name: alarm-rule-management-system
+  main:
+    allow-circular-references: true
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://192.168.19.82:8761/eureka/,http://192.168.19.82:8762/eureka/
+    enabled: false
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus

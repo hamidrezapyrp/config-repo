@@ -1,0 +1,100 @@
+spring:
+  datasource:
+    url: 'jdbc:postgresql://192.168.19.82:5432/postgres'
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  liquibase:
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    enabled: true
+    database-change-log-table: ASSET_MANAGER_CHANGELOG
+    database-change-log-lock-table: ASSET_MANAGER_CHANGELOG_LOK
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+  threads:
+    virtual:
+      enabled: true
+  neo4j:
+    uri: 'bolt://192.168.19.82:7687'
+    authentication:
+      username: neo4j
+      password: assetmanager
+  main:
+    allow-circular-references: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 23MB
+      max-request-size: 23MB
+      file-size-threshold: 2KB
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+  kafka:
+    bootstrap-servers: '192.168.19.126:9092'
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: asset-manager-general
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "com.example.assetsmanager.dto.request,java.util,java.lang"
+
+org:
+  neo4j:
+    driver:
+      uri: ${spring.neo4j.uri}
+      authentication:
+        username: ${spring.neo4j.authentication.username}
+        password: ${spring.neo4j.authentication.password}
+server:
+  error:
+    include-message: always
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://192.168.19.82:8761/eureka/,http://192.168.19.82:8762/eureka/
+    enabled: false
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+logging:
+  level:
+    org.springframework.data.neo4j.cypher.deprecation: ERROR
+
+node:
+  photo:
+    size: 5
+
+springdoc:
+  default-produces-media-type: application/json
+

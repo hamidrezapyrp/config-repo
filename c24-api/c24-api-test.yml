@@ -1,0 +1,10 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.115:8443/realms/Clarity
+org:
+  neo4j:
+    driver:
+      uri: 'neo4j://192.168.19.115:7687'

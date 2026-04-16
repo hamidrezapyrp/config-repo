@@ -1,0 +1,195 @@
+spring:
+  kafka:
+    bootstrap-servers: kafka:9092
+  datasource:
+    username: postgres
+    password: admin
+    url: jdbc:postgresql://alarm-postgres-17:5432/postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: alarm
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://154.26.155.252:8443/realms/Clarity
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+server:
+  compression:
+    enabled: true
+    mime-types: application/json
+  tomcat:
+    max-threads: 1200
+  undertow:
+    io-threads: 32
+    worker-threads: 600
+    buffer-size: 2048
+    direct-buffers: true
+
+asyncThreadPool:
+  coreSize: 20
+  maxSize: 1000
+
+mode:
+  active-modes: LMS,FIBER
+  modes:
+    T2-RAN:
+      topic: alarm-mdd-to-apm-t2-csv-ran
+      group-id: T2-RAN
+      offset:
+        seek-to-start: true
+        seek-to-end: false
+        seek-to-offset: false
+        manual-starting-offset: 0
+    T2-IP_OSN:
+      topic: alarm-mdd-to-apm-t2-csv-ip-osn
+      group-id: T2-IP_OSN
+      offset:
+        seek-to-start: true
+        seek-to-end: false
+        seek-to-offset: false
+        manual-starting-offset: 0
+    T2-CORE:
+      topic: alarm-mdd-to-apm-t2-csv-core
+      group-id: T2-CORE
+      offset:
+        seek-to-start: true
+        seek-to-end: false
+        seek-to-offset: false
+        manual-starting-offset: 0
+    T2-RTN:
+      topic: alarm-mdd-to-apm-t2-csv-rtn
+      group-id: T2-RTN
+      offset:
+        seek-to-start: true
+        seek-to-end: false
+        seek-to-offset: false
+        manual-starting-offset: 0
+    LMS:
+      topic: alarm-mdd-to-apm-lms
+      group-id: LMS
+      offset:
+        seek-to-start: false
+        seek-to-end: false
+        seek-to-offset: false
+        manual-starting-offset: 0
+    FIBER:
+      topic: alarm-mdd-to-apm-fiber
+      group-id: Fiber
+      offset:
+        seek-to-start: false
+        seek-to-end: false
+        seek-to-offset: false
+        manual-starting-offset: 0
+
+
+log4j:
+  configurationFile: '${CLARITY_HOME}/log4j2.xml'
+  async: true
+
+serverx:
+  oracle:
+    minPoolSize: 5
+    poolSize: 15
+    maxPoolSize: 100
+
+watcher:
+  offset: 1000
+
+swagger:
+  app:
+    basePackage: com.clarity.newapmx.controller
+    title: Alarm-Manager Service Api Documentation
+    description: Documentation automatically generated
+
+hitcount:
+  supportedGap: 1440
+  activeGap: 720
+  supportedDays: 2
+
+error:
+  kafka:
+    url: kafka:9092
+    topic: AalarmErrors
+
+plannedEvent:
+  service:
+    url: 'http://localhost:9001/plannedevent'
+  refresh:
+    cron: '* */5 * * * *'
+  fetch:
+    query: select equp_locn_ttname location, equp_equt_abbreviation equp_type, equp_index equp_index, plae_number pe_number, plae_plannedstart pe_actualstart, plae_plannedend pe_actualend from equipment, planned_event_targets, planned_events where peta_foreignid = equp_id and peta_foreigntype = 'EQUIPMENT' and plae_number = peta_plae_number and plae_state = 'INPROGRESS'
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  '*'
+    shutdown:
+      enabled: true
+  endpoint:
+    restart:
+      enabled: true
+notification:
+  numbers: 9800000000
+
+apm:
+  oracle:
+    #url: jdbc:oracle:thin:@192.168.19.133:1521/localdevdb
+    #username: alarm_c24
+    #password: c24
+    #minPoolSize: 3
+    #maxPoolSize: 30
+    url: jdbc:postgresql://alarm-postgres:5432/postgres
+    username: postgres
+    password: admin
+    minPoolSize: 5
+    maxPoolSize: 50
+
+  h2:
+    #url: jdbc:oracle:thin:@192.168.19.133:1521/localdevdb
+    #username: clarity_realtime
+    #password: c10
+    #minPoolSize: 3
+    #maxPoolSize: 30
+    poolSize: 7
+    url: jdbc:postgresql://alarm-postgres:5432/postgres
+    username: postgres
+    password: admin
+    minPoolSize: 5
+    maxPoolSize: 50
+
+  purge:
+    cron: '0 */1 * * * *'
+    active: false
+  hitcount:
+    supported:
+      days: 2
+    supportedGap:
+      hours: 24
+    activeGap:
+      hours: 12
+    active: false
+  kafka:
+    url: kafka:9092
+    groupId: ServerXMain102
+    max-pole-records: 20
+
+#logging:
+#  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+
+clarity:
+  kafka:
+    topics:
+      changed-alarm: to-websocket.changed-alarm
+      alarm-ticket: ticket-manager-general
+      new-alarm: from-apm.new-alarm

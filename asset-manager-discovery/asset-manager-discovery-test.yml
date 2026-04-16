@@ -1,0 +1,19 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.115:8443/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+source-server:
+  ip: 192.168.19.115
+  username: clarity
+  password: Aa123456
+  sourcePath: /home/clarity/discovery-copy-test
+destination-server:
+  ip: 192.168.19.115
+  username: clarity
+  password: Aa123456
+  destinationRoot: /app/discovery-files/

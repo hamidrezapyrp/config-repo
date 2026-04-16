@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+#logging:
+#  level:
+#    org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+#    org.springframework.web.socket: DEBUG
+#    org.apache.tomcat: DEBUG
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+
+clarity:
+  variables:
+    LISTENING_TIMEOUT_MS: 1800000

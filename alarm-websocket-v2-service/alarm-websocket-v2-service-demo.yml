@@ -1,0 +1,18 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://217.76.59.226:8443/realms/Clarity
+
+apm:
+  oracle:
+    url: jdbc:postgresql://alarm-postgres:5432/postgres
+    username: postgres
+    password: admin
+    minPoolSize: 5
+    maxPoolSize: 50
+    poolSize: 7
+  kafka:
+    url: 217.76.59.226:29093
+    groupId: alarm-socket-v2

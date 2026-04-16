@@ -1,0 +1,87 @@
+clarity:
+  discovery:
+    start-once-seconds-pass: 1
+    start-once-end-seconds-pass: 60
+    sweep-element-batch: 25
+    sweep-file-batch: 50
+
+spring:
+  neo4j:
+    uri: 'bolt://neo4j-db:7687'
+    authentication:
+      username: neo4j
+      password: assetmanager
+  kafka:
+    bootstrap-servers: kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: asset-manager-discovery-general
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+  servlet:
+    multipart:
+      max-file-size: 10MB
+  datasource:
+    url: 'jdbc:postgresql://asset-manager-discovery-postgres:5432/postgres'
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  liquibase:
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    enabled: true
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+  main:
+    allow-circular-references: true
+  cloud:
+    openfeign:
+      client:
+        config:
+          ASSET-MANAGER:
+            read-timeout: 0
+    config:
+      uri: 'http://config-server'
+  application:
+    name: discovery
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+feign:
+  asset-manager: ASSET-MANAGER
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+  level:
+    org.springframework.data.neo4j.cypher.deprecation: ERROR
+org:
+  neo4j:
+    driver:
+      uri: ${spring.neo4j.uri}
+      authentication:
+        username: ${spring.neo4j.authentication.username}
+        password: ${spring.neo4j.authentication.password}
+springdoc:
+  default-produces-media-type: application/json

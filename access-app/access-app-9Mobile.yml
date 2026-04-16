@@ -1,0 +1,73 @@
+spring:
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso:8080/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+
+  datasource:
+    postgres:
+      url: 'jdbc:postgresql://access-central-db-17:5432/centraldb'
+      driverClassName: org.postgresql.Driver
+      username: userGI5
+      password: jc6xGYWENnNItF28
+    keycloak:
+      url: 'jdbc:postgresql://keycloak-db-17:5432/db'
+      driverClassName: org.postgresql.Driver
+      username: userYNY
+      password: NWPRVhEHNGH6pXKo
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+      timeout: 60000
+      database: 0
+      username: default
+      password:
+
+service:
+  keycloak:
+    address:
+      host: 'http://sso:8080/admin/realms/{realm}'
+      token: 'http://sso:8080/realms/Clarity/protocol/openid-connect/token'
+      username: admin
+      password: c2Rsa3NkbDtrbHNka3Nka2xzZGxz
+      service-url: 'http://sso:8080/'
+      client_secret: 95KI6AvBGN6Q2afK9eT8KxbaRk0uBv9T
+      client_id: Access_Central
+      realm: Clarity
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    web: INFO
+    root: INFO
+    org.springframework.web: INFO
+
+management:
+  health:
+    db:
+      enabled: false
+
+sftp:
+  host: 10.161.33.15
+  port: 32222
+  username: sftpuser
+  password: P@ssw0rd
+  root:
+    directory: /docs/AccessCentral/
+    home: /docs/Homepage/
+    report: /docs/AnalytiX/

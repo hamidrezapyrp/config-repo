@@ -1,0 +1,39 @@
+server:
+  compression:
+    enabled: true
+    mime-types: application/json
+  port: 8088
+
+management:
+  endpoint:
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include:  '*'
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.82:8443/realms/Clarity
+clarity:
+  apm:
+    kafka:
+      url: 192.168.19.82:29093
+      groupId: alarm-socket-v2
+keycloak:
+  realm: master
+  auth-server-url: http://192.168.19.82:8443/auth
+  resource: admin-cli
+  bearer-only: true
+  use-resource-role-mappings: true
+  cors: false
+  cors-allowed-methods: POST, GET, OPTIONS

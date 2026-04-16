@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: 'jdbc:postgresql://asset-manager-discovery-postgres:5432/postgres'
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://217.76.59.226:8443/realms/Clarity
+
+http-server:
+  ip: 217.76.59.226
+  port: 8086
+
+keycloak:
+  auth-server-url: http://keycloak:8080/auth
+  realm: Clarity
+  resource: admin-cli
+  bearer-only: true
+  use-resource-role-mappings: true
+  cors: false
+  cors-allowed-methods: POST, PUT, DELETE, GET
+  cors-allowed-headers: X-Requested-With, Content-Type, Authorization, Origin, Accept, Access-Control-Request-Method, Access-Control-Request-Headers

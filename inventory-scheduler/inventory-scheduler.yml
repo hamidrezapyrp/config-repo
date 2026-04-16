@@ -1,0 +1,84 @@
+clarity:
+  scheduler:
+    job-cron:
+      circuitJob: "0 0 0 * * ?"
+      elementJob: "0 0 0 * * ?"
+      vendorJob: "0 0 0 * * ?"
+      generationJob: "0 0 0 * * ?"
+      areaJob: "0 0 0 * * ?"
+      nemsJob: "0 0 0 * * ?"
+      linkJob: "0 0 0 * * ?"
+# commented because of having a meeting with Armin, Sahar and Omid temporarily
+#      networkElementJob: "0 0 0 * * ?"
+
+management:
+  zipkin:
+    tracing:
+      export:
+        enabled: false
+  tracing:
+    enabled: false
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.SQLServerDialect
+        generate_statistics: true
+        default_schema:
+          clarity: inv #Custom
+          performance: prf #Custom
+    hibernate:
+      ddl-auto: none
+
+  liquibase:
+    user: ${spring.datasource.clarity.username}
+    password: ${spring.datasource.clarity.password}
+    url: ${spring.datasource.clarity.url}
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: ${spring.jpa.properties.hibernate.default_schema.clarity}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    enabled: true
+    database-change-log-lock-table: TBL_CHANGELOG_LOCK
+    database-change-log-table: TBL_CHANGELOG
+    parameters:
+      liquibase.secureParsing: false
+
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+      schema: ${spring.jpa.properties.hibernate.default_schema.clarity}
+    properties:
+      org.quartz.dataSource.mssql.driver: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      org.quartz.dataSource.mssql.user: ${spring.datasource.clarity.username}
+      org.quartz.dataSource.mssql.password: ${spring.datasource.clarity.password}
+      org.quartz.dataSource.mssql.URL: ${spring.datasource.clarity.url}
+      org.quartz.dataSource.mssql.provider: hikaricp
+      org.quartz.dataSource.mssql.maxConnections: 10
+      org.quartz.dataSource.mssql.validationQuery: SELECT 1
+      org.quartz.scheduler.instanceName: InventoryScheduler
+      org.quartz.scheduler.instanceId: AUTO
+      org.quartz.threadPool.threadCount: 5
+      org.quartz.jobStore.class: org.quartz.impl.jdbcjobstore.JobStoreTX
+      org.quartz.jobStore.dataSource: mssql
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.MSSQLDelegate
+      org.quartz.jobStore.tablePrefix: QRTZ_
+      org.quartz.jobStore.isClustered: false
+
+
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+  level:
+    com.microsoft.sqlserver.jdbc.SQLServerDriver: trace
+    org.springframework.data.neo4j.cypher.deprecation: ERROR

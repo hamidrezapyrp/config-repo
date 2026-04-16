@@ -1,0 +1,247 @@
+spring:
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+  datasource:
+    url: jdbc:postgresql://alarm-db-17:5432/db
+    username: user4SV
+    password: kDtwakJXK2cnAMoy
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: alarm
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        connection:
+          pool_size: 10
+        generate_statistics: false
+        default_schema: alarm
+    database: postgresql
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso:8080/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+logging:
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+  level:
+    com.clarity.alarm.apm: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+    org.hibernate.orm.jdbc.bind: TRACE
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  '*'
+  endpoint:
+    restart:
+      enabled: true
+
+error:
+  kafka:
+    url: my-cluster-kafka-bootstrap:9092
+    topic: AalarmErrors
+
+
+notification:
+  numbers: 9800000000
+
+apm:
+  hitcount:
+    active: false
+  kafka:
+    url: my-cluster-kafka-bootstrap:9092
+
+
+hitcount:
+  supportedGap: 1440
+  activeGap: 720
+  supportedDays: 2
+
+
+
+mode:
+  active: ${MODE:sd-wan}
+  defaultConfig:
+    broker:
+      address1: my-cluster-kafka-bootstrap:9092
+    apm:
+      batch:
+        syncPoolSize: 5
+        batchPoolSize: 3
+      kafka:
+        offset:
+          seek-to-start: false
+          seek-to-end: false
+          seek-to-offset: false
+          manual-starting-offset: 0
+    sync:
+      ignore_fake_sync_offs: false
+    sync_timeout_in_minutes: 30
+
+  modes:
+    HUAWEI:
+      topic:
+        name: Topic25037
+      group:
+        id: HUA-U2K-09292019
+      apm:
+        name: HUA-U2K
+        batch:
+          syncPoolSize: 5
+          batchPoolSize: 3
+        kafka:
+          offset:
+            seek-to-start: false
+            seek-to-end: false
+            seek-to-offset: false
+            manual-starting-offset: 0
+      mans:
+        name: IT-INFRASTRUCTURE-SIMULATOR
+      broker:
+        address1: my-cluster-kafka-bootstrap:9092
+      sync:
+        ignore_fake_sync_offs: false
+      sync_timeout_in_minutes: 30
+
+    Fiber-Alerts:
+      topic:
+        name: alarm-Fiber-Alerts
+      group:
+        id: alarm-Fiber-Alerts-group
+      apm:
+        name: fiber-Alerts
+        batch:
+          syncPoolSize: 5
+          batchPoolSize: 3
+        kafka:
+          offset:
+            seek-to-start: false
+            seek-to-end: false
+            seek-to-offset: false
+            manual-starting-offset: 0
+      mans:
+        name: FIBER-ALERTS
+      broker:
+        address1: my-cluster-kafka-bootstrap:9092
+      sync:
+        ignore_fake_sync_offs: false
+      sync_timeout_in_minutes: 30
+
+    sd-wan:
+      topic:
+        name: Topic25038
+      group:
+        id: sd-wan-09292019
+      apm:
+        name: st-van
+        batch:
+          syncPoolSize: 5
+          batchPoolSize: 3
+        kafka:
+          offset:
+            seek-to-start: false
+            seek-to-end: false
+            seek-to-offset: false
+            manual-starting-offset: 0
+      mans:
+        name: SLT-SD-WAN-ALARM-MANS
+      broker:
+        address1: my-cluster-kafka-bootstrap:9092
+      sync:
+        ignore_fake_sync_offs: false
+      sync_timeout_in_minutes: 30
+
+    ev:
+      topic:
+        name: ev-alarms-topic
+      group:
+        id: RC2-09292019
+      apm:
+        name: RC2
+        batch:
+          syncPoolSize: 5
+          batchPoolSize: 3
+        kafka:
+          offset:
+            seek-to-start: false
+            seek-to-end: false
+            seek-to-offset: false
+            manual-starting-offset: 0
+      mans:
+        name: Ev-Chargers
+      broker:
+        address1: my-cluster-kafka-bootstrap:9092
+      sync:
+        ignore_fake_sync_offs: false
+      sync_timeout_in_minutes: 30
+
+    ERICRC2:
+      topic:
+        name: Topic25036
+      group:
+        id: RC2-09292019
+      apm:
+        name: RC2
+        batch:
+          syncPoolSize: 5
+          batchPoolSize: 3
+        kafka:
+          offset:
+            seek-to-start: false
+            seek-to-end: false
+            seek-to-offset: false
+            manual-starting-offset: 0
+      mans:
+        name: Ev-Chargers
+      broker:
+        address1: my-cluster-kafka-bootstrap:9092
+      sync:
+        ignore_fake_sync_offs: false
+      sync_timeout_in_minutes: 30
+
+clarity:
+  kafka:
+    topics:
+      changed-alarm: to-websocket.changed-alarm
+      alarm-ticket: ticket-manager-general
+      new-alarm: from-apm.new-alarm
+
+server:
+  compression:
+    enabled: true
+    mime-types: application/json
+  tomcat:
+    threads:
+      max: 300
+  undertow:
+    buffer-size: 2048
+    direct-buffers: true
+    threads:
+      worker: 200
+      io: 100
+

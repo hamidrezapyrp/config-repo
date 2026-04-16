@@ -1,0 +1,113 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=30s
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 22MB
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        session_factory:
+          statement_inspector: com.clarity.field.base.hibernate.ViewUpdateRedirectInspector
+        format_sql: true
+        default_schema: field
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonSerializer
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: com.clarity.field.app
+      group-id: fsm_general
+    bootstrap-servers: kafka:9092
+  datasource:
+    minPoolSize: 0
+    maxPoolSize: 30
+    driver-class-name: org.postgresql.Driver
+
+file:
+  valid-extensions: JPG,PNG,JPEG,PDF,gif,webp,svg,avif,bmp,tiff,ico,apng,xlsx,xls,xlsm,xlsb,csv,doc,docx,docm,dotx,dotm,mp4,mkv
+  download:
+    block-size: 20480
+kafka:
+  url: ${spring.kafka.bootstrap-servers}
+  job-ticket:
+    topic: inbox-dispatcher
+    groupId: fsmx-websocket
+
+keycloak:
+  realm: master
+  auth-server-url: http://keycloak:8080/auth
+  resource: admin-cli
+  bearer-only: true
+  use-resource-role-mappings: true
+
+  cors: false
+  cors-allowed-methods: POST, GET, OPTIONS
+
+springdoc:
+  default-produces-media-type: application/json
+  show-actuator: false
+  writer-with-default-pretty-printer: true
+  model-and-view-allowed: true
+  override-with-generic-response: false
+  group-configs:
+    - group: default
+      paths-to-match: /**
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+  cache:
+    disabled: true
+
+autoAssignFeignService:
+  path: http://192.168.19.82:5000/
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/
+  instance:
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 10
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  config: ${spring.cloud.config.uri}/config-files/logback-${spring.profiles.active}.xml
+
+Parameters:
+  HALF_DAY_PERCENTAGE: 50
+  FULL_DAY_PERCENTAGE: 75
+
+workload:
+  min-hour-day: 1
+  max-hour-day: 24
+  min-hour-work-per-week: 1
+  max-hour-work-per-week: 168
+
+user:
+  setting:
+    validKey: DISPATCHER_WORKGROUP,DISPATCHER_GROUP_BY,DISPTACHER_TIMELINE_FOCUS,DISPATCHER_SHIFT,INBOX_WORKGROUP,INBOX_SHIFT,INBOX_DEFAULT_VIEW,INBOX_GRID_VIEW_COLUMNS_ORDER,REQUEST_GRID_DEFAULT_COLUMN,HISTORY_GRID_VIEW_COLUMNS_ORDER
+
+product-feature:
+  checkOpenAlarm:
+    CHECK_OPEN_ALARM:
+      - OTH:03500   #feature Id

@@ -1,0 +1,6 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+clarity:
+  variables:
+    LISTENING_TIMEOUT_MS: 1800000

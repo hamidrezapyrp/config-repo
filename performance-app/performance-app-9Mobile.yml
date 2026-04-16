@@ -1,0 +1,62 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso:8080/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+  kafka:
+    listener:
+      concurrency: 1
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: performance-general
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+    properties:
+      spring:
+        deserializer:
+          key:
+            delegate:
+              class: org.apache.kafka.common.serialization.StringDeserializer
+          value:
+            delegate:
+              class: org.springframework.kafka.support.serializer.JsonDeserializer
+        json:
+          trusted:
+            packages: "*"
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+        generate_statistics: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  datasource:
+    username: prf_user
+    password: prfWelcome$123
+    url: jdbc:sqlserver://10.144.1.183:51074;encrypt=true;trustServerCertificate=true;SelectMethod=cursor;databaseName=PerformanceDW;CurrentSchema=prf
+
+sftp:
+  host: 10.161.33.15
+  port: 32222
+  username: sftpuser
+  password: P@ssw0rd
+  root:
+    directory: /docs/PerformanceNavigator/
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true

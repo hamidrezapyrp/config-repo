@@ -1,0 +1,17 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://154.26.155.252:8443/realms/Clarity
+
+  neo4j:
+    uri: 'bolt://192.168.19.115:7687'
+    authentication:
+      username: neo4j
+      password: assetmanager
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-peer1/eureka/,http://eureka-peer2/eureka/

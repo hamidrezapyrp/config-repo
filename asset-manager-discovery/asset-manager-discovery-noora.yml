@@ -1,0 +1,34 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://87.247.176.18:8443/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+  datasource:
+    url: 'jdbc:postgresql://asset-manager-discovery-postgres:5432/postgres'
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  liquibase:
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    enabled: true
+
+source-server:
+  ip: 87.247.176.18
+  username: clarity
+  password: Aa123456
+  sourcePath: /home/clarity/discovery-copy-test
+destination-server:
+  ip: 87.247.176.18
+  username: clarity
+  password: Aa123456
+  destinationRoot: /app/discovery-files/
+
+file-server:
+  rootPath: /app/discovery-files
+  dump-files: /dump
+  json-files: /json

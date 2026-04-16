@@ -1,0 +1,11 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://87.247.176.18:8443/realms/Clarity'
+clarity:
+  apm:
+    kafka:
+      url: kafka:9092
+      groupId: alarm-socket-v2

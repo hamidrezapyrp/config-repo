@@ -1,0 +1,68 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://87.247.176.18:8443/realms/Clarity
+
+  kafka:
+    listener:
+      concurrency: 1
+    bootstrap-servers: kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: performance-general
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+    properties:
+      spring:
+        deserializer:
+          key:
+            delegate:
+              class: org.apache.kafka.common.serialization.StringDeserializer
+          value:
+            delegate:
+              class: org.springframework.kafka.support.serializer.JsonDeserializer
+        json:
+          trusted:
+            packages: "*"
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        generate_statistics: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  datasource:
+    password: 1234@ABCD
+    username: prf_user
+    url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;databaseName=performanceDW
+
+variables:
+  notificationScheduledPeriod: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+keycloak:
+  realm: Clarity
+  auth-server-url: http://87.247.176.18:8443/auth
+  resource: admin-cli
+  use-resource-role-mappings: true
+  bearer-only: true
+  cors: false
+  cors-allowed-methods: POST, PUT, DELETE, GET
+  cors-allowed-headers: X-Requested-With, Content-Type, Authorization, Origin, Accept, Access-Control-Request-Method, Access-Control-Request-Headers
+

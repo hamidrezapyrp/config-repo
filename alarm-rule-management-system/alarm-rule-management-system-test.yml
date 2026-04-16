@@ -1,0 +1,54 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.115:8443/realms/Clarity
+  alarm-rule-management-datasource:
+    username: postgres
+    password: admin
+    jdbcUrl: jdbc:postgresql://alarm-postgres:5432/postgres
+  application:
+    name: alarm-rule-management-system
+  main:
+    allow-circular-references: true
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+eureka:
+  instance:
+    client:
+      service-url:
+        # defaultZone: 'http://eureka-peer2:8762/eureka'
+        defaultZone: 'http://eureka-peer1/eureka'
+      instance:
+        preferAddress: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+  client:
+    service-url:
+      defaultZone: 'http://eureka-peer1/eureka'
+    instance:
+      preferAddress: true
+keycloak:
+  realm: master
+  auth-server-url: http://keycloak:8080/auth
+  resource: admin-cli
+  bearer-only: true
+  use-resource-role-mappings: true
+  cors: false
+  cors-allowed-methods: POST, GET, OPTIONS
+kafka:
+  url: kafka:9092
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  health, metrics, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+

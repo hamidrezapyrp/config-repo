@@ -1,0 +1,17 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+profile:
+  do:
+    email: false
+do:
+  sms: false
+
+kevehngar:
+  key: 416E51562F6246427A524F617A666D6F64442B364851366C417450506649686561766C55584B48495164773D
+  

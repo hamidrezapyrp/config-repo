@@ -1,0 +1,38 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    default-schema: public
+    driver-class-name: org.postgresql.Driver
+    enabled: true
+    database-change-log-lock-table: z_changelog_lock
+    database-change-log-table: z_changelog
+    liquibase-schema: public
+  datasource:
+    url: jdbc:postgresql://service-order-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: true
+        format_sql: true
+
+href:
+  ip: http://192.168.19.82:18080/

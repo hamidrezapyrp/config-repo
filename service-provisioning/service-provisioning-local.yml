@@ -1,0 +1,37 @@
+feign:
+  hystrix:
+    enabled: true
+
+hystrix:
+  metrics:
+    enabled: true
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 120000
+
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+server:
+  port: 6565
+
+
+feign.client.config.default.connectTimeout: 64000
+feign.client.config.default.readTimeout: 64000
+
+listener:
+  amount: 3000
+
+file:
+  download:
+    block-size: 102400000
+
+
+
+href:
+  ip: http://192.168.19.82:18080/

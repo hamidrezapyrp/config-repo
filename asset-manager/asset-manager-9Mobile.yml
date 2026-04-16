@@ -1,0 +1,43 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://sso:8080/realms/Clarity'
+          jwk-set-uri: >-
+            ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+  datasource:
+    url: 'jdbc:postgresql://asset-manager-discovery-db-17:5432/db'
+    driverClassName: org.postgresql.Driver
+    username: userS2F
+    password: kEq7PFlkvRj6PMyE
+  neo4j:
+    uri: 'bolt://neo4j-db:7687'
+    authentication:
+      username: neo4j
+      password: assetmanager
+
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap:9092
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server/eureka/
+  instance:
+    prefer-ip-address: true
+org:
+  neo4j:
+    driver:
+      uri: 'bolt://neo4j-db:7687'
+      authentication:
+        username: neo4j
+        password: assetmanager
+
+
+sftp:
+  host: 10.161.33.15
+  port: 32222
+  username: sftpuser
+  password: P@ssw0rd
+  root:
+    directory: /docs/InventoryPrime/

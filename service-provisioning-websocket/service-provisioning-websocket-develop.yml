@@ -1,0 +1,19 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+#logging:
+#  level:
+#    web: trace
+#    org.springframework.web.socket: trace
+#    org.springframework.messaging: trace
+#    org.springframework.web: trace
+#    org.springframework.web.socket.sockjs.transport: trace
+
+clarity:
+  variables:
+    LISTENING_TIMEOUT_MS: 1800000

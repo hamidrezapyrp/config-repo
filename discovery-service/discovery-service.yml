@@ -1,0 +1,10 @@
+eureka:
+  enableSelfPreservation: true
+---
+spring:
+  profiles: peer1
+
+---
+spring:
+  profiles: peer2
+

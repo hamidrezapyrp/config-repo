@@ -1,0 +1,26 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.19.115:8443/realms/Clarity
+  datasource:
+    url: jdbc:postgresql://ticket-manager-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+  jpa:
+    datasource:
+      url: jdbc:postgresql://ticket-manager-postgres:5432/postgres
+      username: postgres
+      password: f125f90108bf664b6ea4d1bcf4261f99
+    show-sql: false
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+#logging:
+#  level:
+#    sql: trace
+
+inbox:
+  path: http://192.168.19.115/tmsx/inbox/card-view/

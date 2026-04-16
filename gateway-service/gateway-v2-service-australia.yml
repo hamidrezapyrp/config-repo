@@ -1,0 +1,21 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+#            allowedOrigins:
+#              - "https://humelms.clarityint.com"
+#              - "https://lms.ideep.org"
+#              - "https://nexus.ideep.org"
+#              - "http://localhost:4322"
+            allowedHeaders: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+              - HEAD

@@ -1,0 +1,27 @@
+server:
+  port: 8079
+spring:
+  config:
+    activate:
+      on-profile: local
+  main:
+    allow-circular-references: 'true'
+    allow-bean-definition-overriding: 'true'
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+        generate_statistics: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  datasource:
+    password: 1234@ABCD
+    username: prf_user
+    url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;databaseName=performanceDW
+
+variables:
+  performanceKpiFileName: "performanceFile.csv"
+  simulatorScheduler: "60000"
+  neCount: 100

@@ -1,0 +1,106 @@
+clarity:
+  performance:
+    logger:
+      db-read-semaphore-permits: 50 # it depends on connection pool
+      db-write-semaphore-permits: 250 # it depends on connection pool
+    kafka:
+      concurrency: 10
+      error-handler:
+        backoff-interval: 1000
+        max-retries: 3
+      topics:
+        partitions: 1
+        replication-factor: 1
+        raw-counters: performance-object
+
+spring:
+  cache:
+    type: caffeine # Use Caffeine as the cache manager
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=600s
+  kafka:
+    bootstrap-servers: 'kafka:9092'
+    consumer:
+      group-id: performance-object-group
+      enable-auto-commit: false
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      max-poll-interval-ms: 300000
+      max-poll-records: 15
+      properties:
+        max.poll.interval.ms: 600000
+    properties:
+      spring.json.trusted.packages: "*"
+      spring.json.value.default.type: com.clarity.performance.base.dto.PerformanceObjectPackDto
+
+    listener:
+      ack-mode: manual
+      concurrency: 15
+    retry:
+      topic:
+        enabled: true
+        attempts: 3
+        delay: 1000ms
+        multiplier: 2.0
+        max-delay: 10000ms
+
+  jpa:
+    properties:
+      hibernate:
+        jdbc.batch_size: 950
+        order_inserts: true
+        dialect: org.hibernate.dialect.SQLServerDialect
+        # Enable L2 Cache
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region:
+            factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+
+        # Enable Statistics
+        generate_statistics: false
+
+        # Show SQL
+        show_sql: true
+        format_sql: true
+        use_sql_comments: true
+
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  datasource:
+    password: 1234@ABCD
+    username: prf_user
+    url: jdbc:sqlserver://192.168.19.103:1433;encrypt=true;trustServerCertificate=true;databaseName=performanceDW
+    hikari:
+      maximum-pool-size: 500
+      minimum-idle: 70
+      leak-detection-threshold: 200000
+      connection-timeout: 30000
+
+management:
+  zipkin:
+    tracing:
+      export:
+        enabled: false
+    enabled: false
+  tracing:
+    enabled: false
+  endpoints:
+    web:
+      exposure:
+        include:  "*"
+
+logging:
+  level:
+    com.github.benmanes.caffeine: WARN
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.hibernate.stat: DEBUG
+    org.springframework.transaction: INFO
+    com.clarity.performance: INFO
+    org.apache.kafka: WARN
+    org.apache.kafka.clients.consumer.ConsumerCoordinator: WARN
+    org.apache.kafka.clients.NetworkClient: WARN

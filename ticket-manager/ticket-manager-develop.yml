@@ -1,0 +1,47 @@
+spring:
+  kafka:
+    producer:
+      bootstrap-servers: 192.168.19.126:9092
+    consumer:
+      bootstrap-servers: 192.168.19.126:9092
+    bootstrap-servers: 192.168.19.126:9092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+  liquibase:
+    change-log: classpath:/liquibase/db.changelog-master.xml
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+    default-schema: public
+    driver-class-name: org.postgresql.Driver
+    enabled: true
+    database-change-log-lock-table: z_changelog_lock
+    database-change-log-table: z_changelog
+    liquibase-schema: public
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:postgresql://ticket-manager-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+    #    platform: oracle
+
+  sql:
+    init:
+      continue-on-error: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    datasource:
+      url: jdbc:postgresql://ticket-manager-postgres:5432/postgres
+      username: postgres
+      password: f125f90108bf664b6ea4d1bcf4261f99
+      driver-class-name: org.postgresql.Driver
+logging:
+  level:
+    sql: debug
+

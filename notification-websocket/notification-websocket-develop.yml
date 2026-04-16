@@ -1,0 +1,30 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.19.126:9092
+    producer:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+    consumer:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://192.168.19.82:8443/realms/Clarity'
+
+  liquibase:
+    enabled: true
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+
+  datasource:
+    url: jdbc:postgresql://notification-postgres:5432/postgres
+    username: postgres
+    password: f125f90108bf664b6ea4d1bcf4261f99
+
+href:
+  ip: http://192.168.19.82/
+
+clarity:
+  variables:
+    LISTENING_TIMEOUT_MS: 60000
